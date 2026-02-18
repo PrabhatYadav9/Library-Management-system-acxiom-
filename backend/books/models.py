@@ -12,3 +12,8 @@ class Book(models.Model):
 
     def is_available(self):
         return self.available_count > 0
+
+    def save(self, *args, **kwargs):
+        if not self.pk:  # Only on creation
+            self.available_count = self.quantity
+        super().save(*args, **kwargs)
